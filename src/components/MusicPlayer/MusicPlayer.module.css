@@ -1,0 +1,155 @@
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  max-width: 400px;
+  box-sizing: border-box;
+  padding: 11px;
+  margin: 12px 0;
+
+  background: linear-gradient(to bottom, #fafdff, #e4f1fc 45%, #c4def5);
+  border: 1px solid #7ba6cc;
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 #fff;
+
+  color: #174875;
+  font-family: Tahoma, Verdana, sans-serif;
+}
+
+.playButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+
+  border: 1px solid #4c83b2;
+  border-radius: 50%;
+  background: linear-gradient(to bottom, #fff, #e4f4ff 35%, #a9d5f5 70%, #72b3e7);
+  color: #15558c;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.playButton:hover {
+  background: linear-gradient(to bottom, #fffef0, #fff0b5, #ffd66b);
+}
+
+.musicInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.musicTitle {
+  color: #174d7c;
+  font-size: 13px;
+  font-weight: bold;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.musicArtist {
+  color: #6384a1;
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+.progress {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  height: 7px;
+  margin: 10px 0 5px;
+
+  border: 1px solid #8baac5;
+  border-radius: 5px;
+  background: linear-gradient(to bottom, #a9bfd2, #eaf4fc);
+  cursor: pointer;
+}
+
+.progress::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+}
+
+.progress::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border: 1px solid #477eaa;
+  border-radius: 50%;
+  background: linear-gradient(to bottom, #fff, #d9efff 45%, #75b5e7);
+}
+
+.time {
+  display: flex;
+  justify-content: space-between;
+  color: #66839d;
+  font-size: 10px;
+}
+
+.volumeControl {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 7px;
+  color: #47769d;
+  font-size: 12px;
+}
+
+.volume {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 75px;
+  height: 5px;
+  border: 1px solid #8baac5;
+  border-radius: 5px;
+  background: linear-gradient(to bottom, #a9bfd2, #eaf4fc);
+  cursor: pointer;
+}
+
+.volume::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 11px;
+  height: 11px;
+  border: 1px solid #477eaa;
+  border-radius: 50%;
+  background: linear-gradient(to bottom, #fff, #b9ddf7);
+}
+
+.volume::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border: 1px solid #477eaa;
+  border-radius: 50%;
+  background: linear-gradient(to bottom, #fff, #b9ddf7);
+}
+
+.volumeValue {
+  min-width: 29px;
+  color: #6384a1;
+  font-size: 10px;
+}
+
+@media (max-width: 400px) {
+  .player {
+    gap: 8px;
+    padding: 9px;
+  }
+
+  .playButton {
+    width: 37px;
+    height: 37px;
+  }
+
+  .volume {
+    width: 55px;
+  }
+}
