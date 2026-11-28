@@ -1,8 +1,10 @@
+
 import style from './Posts.module.css';
 import avatar from './../../assets/Profile/user_picture.jpg';
 import type { Lang } from '../../App';
 import MusicPlayer from './../MusicPlayer/MusicPlayer';
 import music from './../../assets/Music/Grimes.mp3';
+import { useState, useEffect } from 'react';
 
 type LocalizedString = { ru: string; en: string };
 
@@ -81,7 +83,7 @@ const posts: PostData[] = [
     reposts: 89,
   },
   {
-    id: 1,
+    id: 2,
     name: { ru: 'Инга', en: 'Inga' },
     handle: '@this_is_inga',
     time: { ru: '12 июня 2011', en: 'June 12, 2011' },
@@ -104,11 +106,26 @@ const posts: PostData[] = [
     replies: 50,
     reposts: 78,
   },
-  
 ];
 
 function Post({ post, lang }: PostProps) {
   const media = post.gif ?? post.image;
+
+  const storageKey = `post-liked-${post.id}`;
+
+  const [liked, setLiked] = useState(() => {
+    if (typeof window === 'undefined') return false;
+
+    return localStorage.getItem(storageKey) === 'true';
+  });
+
+  useEffect(() => {
+    localStorage.setItem(storageKey, String(liked));
+  }, [liked, storageKey]);
+
+  const handleLike = () => {
+    setLiked((prev) => !prev);
+  };
 
   return (
     <div className={style.message}>
@@ -122,18 +139,24 @@ function Post({ post, lang }: PostProps) {
             <span>{post.name[lang]}</span>
             <span className={style.handle}>{post.handle}</span>
           </div>
+
           <div className={style.userTime}>
             <p>{post.time[lang]}</p>
           </div>
         </div>
 
         <div className={style.messageInfoText}>
-          <p>{post.text[lang]}</p><br />
+          <p>{post.text[lang]}</p>
+          <br />
         </div>
 
         {post.links?.map((link, index) => (
           <div key={index}>
-            <a href={link.url} target="_blank" rel="noopener noreferrer">
+            <a
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               {link.description?.[lang] || link.url}
             </a>
           </div>
@@ -154,9 +177,23 @@ function Post({ post, lang }: PostProps) {
         )}
 
         <div className={style.messageInfoFeedback}>
-          <p className={style.feedbackLike}>{post.likes}</p>
-          <p className={style.feedbackReply}>{post.replies}</p>
-          <p className={style.feedbackExport}>{post.reposts}</p>
+          <button
+            type="button"
+            className={`${style.feedbackLike} ${liked ? style.liked : ''}`}
+            onClick={handleLike}
+            aria-label={liked ? 'Убрать лайк' : 'Поставить лайк'}
+            aria-pressed={liked}
+          >
+            {post.likes + (liked ? 1 : 0)}
+          </button>
+
+          <p className={style.feedbackReply}>
+            {post.replies}
+          </p>
+
+          <p className={style.feedbackExport}>
+            {post.reposts}
+          </p>
         </div>
       </div>
     </div>
